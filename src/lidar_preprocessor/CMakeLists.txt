@@ -38,7 +38,13 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   DEPENDENCIES std_msgs
 )
 
-add_executable(lidar_preprocessor_node src/lidar_preprocessor_node.cpp)
+add_executable(lidar_preprocessor_node
+  src/ground_remover.cpp
+  src/lidar_preprocessor_node.cpp
+  src/roi_alarm_publisher.cpp
+  src/voxel_downsampler.cpp
+)
+target_include_directories(lidar_preprocessor_node PRIVATE include)
 target_include_directories(lidar_preprocessor_node SYSTEM PRIVATE ${PCL_INCLUDE_DIRS})
 ament_target_dependencies(
   lidar_preprocessor_node
