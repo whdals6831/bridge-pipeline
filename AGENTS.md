@@ -14,6 +14,7 @@
 - 워크스페이스 로드 후 YOLO 탐지 런치 실행: `ros2 launch object_detector yolo_detector.launch.py input_image_topic:=<input_image_topic> model_paths:=<model_path>[,<model_path>...]`
 - 다중 YOLO 모델 실행 예시: `ros2 launch object_detector yolo_detector.launch.py model_paths:=yolo11n.pt,/path/to/custom_best.pt duplicate_iou_threshold:=0.7`
 - 워크스페이스 로드 후 라이다 전처리 런치 실행: `ros2 launch lidar_preprocessor lidar_preprocessor.launch.py input_topic:=<point_cloud_topic>`
+- 워크스페이스 로드 후 Autoware 라이다 전처리 MVP 실행: `ros2 launch autoware_lidar_preprocessor autoware_lidar_preprocessor.launch.py input_topic:=<point_cloud_topic>`
 - 워크스페이스 로드 후 모니터링 fusion 런치 실행: `ros2 launch monitoring_fusion monitoring_fusion.launch.py`
 
 ## Golden Rules
@@ -57,4 +58,5 @@ Tech stack: ROS 2, colcon, ament_python, ament_cmake, Python, C++, rclpy, rclcpp
 - **[정적 이미지 캡처 패키지](./src/image_capture/AGENTS.md)** — 단일 이미지 파일 반복 발행, `/image/image_raw` 토픽, 이미지 런치 변경 시.
 - **[객체 탐지 패키지](./src/object_detector/AGENTS.md)** — 탐지 패키지 스캐폴딩, 메시지 의존성, 향후 탐지 노드 변경 시.
 - **[라이다 전처리 패키지](./src/lidar_preprocessor/AGENTS.md)** — PointCloud2 구독, PCL 다운샘플링, 도로 바닥 제거, 다중 ROI 알람/마커 변경 시.
+- **[Autoware 라이다 전처리 패키지](./src/autoware_lidar_preprocessor/AGENTS.md)** — Autoware crop box, 지면 제거, 클러스터링 조합 launch/config 변경 시.
 - **[모니터링 fusion 패키지](./src/monitoring_fusion/AGENTS.md)** — 라이다 ROI 알람과 객체 탐지 결과를 최종 모니터링 이벤트로 결합할 때.
